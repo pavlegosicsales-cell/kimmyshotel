@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Book a Stay | Kimmiy Hotel, Belgrade Airport</title>
+<meta name="description" content="Request a room at Kimmiy Hotel near Belgrade Airport. Pick your room, add an airport transfer and send your dates. We reply by phone or email, fast.">
+<link rel="canonical" href="https://www.kimmiyhotel.com/contact.html">
+<link rel="icon" href="images/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@1,400&family=Corinthia&family=Kumbh+Sans:wght@400;500&family=Saira+Extra+Condensed:wght@300;400;500&family=Sometype+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="inner">
+
+<header class="nav ld-nav" id="nav">
+  <div class="nav-row">
+    <nav class="nav-links nav-left" aria-label="Main">
+      <a href="index.html#rooms">Rooms</a>
+      <a href="index.html#stay">Ways to stay</a>
+      <a href="index.html#arrival">Services</a>
+    </nav>
+    <a class="logo" href="index.html" aria-label="Kimmiy Hotel home">
+      <img class="logo-mark" src="images/mark-cream.png" alt="" width="22" height="22">
+      <span class="logo-word">Kimmiy</span>
+    </a>
+    <div class="nav-right">
+      <nav class="nav-links" aria-label="Secondary">
+        <a href="index.html#getting-here">Getting here</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <a class="btn btn-light btn-nav" href="#wizard"><span class="lbl-full">Book a stay</span><span class="lbl-short">Book</span><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="drawer"><span class="bar bar-a"></span><span class="bar bar-b"></span></button>
+    </div>
+  </div>
+  <div class="drawer" id="drawer">
+    <a class="drawer-row" href="index.html#rooms"><span class="drawer-t">Rooms</span><span class="drawer-n">01</span></a>
+    <a class="drawer-row" href="index.html#stay"><span class="drawer-t">Ways to stay</span><span class="drawer-n">02</span></a>
+    <a class="drawer-row" href="index.html#arrival"><span class="drawer-t">Services</span><span class="drawer-n">03</span></a>
+    <a class="drawer-row" href="index.html#getting-here"><span class="drawer-t">Getting here</span><span class="drawer-n">04</span></a>
+    <a class="drawer-row" href="contact.html"><span class="drawer-t">Contact</span><span class="drawer-n">05</span></a>
+  </div>
+</header>
+
+<main>
+  <section class="page-head">
+    <div class="grid-lines ld-vlines" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+    <div class="ph-inner">
+      <div class="ph-title">
+        <p class="mono c-brass ld-rise">Book a stay</p>
+        <h1 class="h2-xl c-cream ld-rise-2">Tell us your flight</h1>
+      </div>
+      <div class="ph-side ld-rise-3">
+        <p class="it-22 c-cream">and we will do the rest.</p>
+        <p>Pick a room, add a transfer and send your dates. We confirm by phone or email, usually within the hour.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact-wrap">
+    <form class="wiz" id="wizard" novalidate>
+      <div class="wiz-progress">
+        <p class="mono c-grey" data-count>Step 1 of 5</p>
+        <div class="wiz-bar"><i></i></div>
+      </div>
+
+      <div class="wiz-steps">
+        <fieldset class="step on">
+          <legend class="step-q">What brings you here?</legend>
+          <div class="choices" data-name="purpose">
+            <button type="button" class="choice" data-value="Stopover between flights"><span class="c-n">01</span><span class="c-t">Stopover</span><span class="c-d">One night between flights</span></button>
+            <button type="button" class="choice" data-value="Business trip"><span class="c-n">02</span><span class="c-t">Business trip</span><span class="c-d">A desk, fast Wi-Fi and quiet</span></button>
+            <button type="button" class="choice" data-value="Family stay"><span class="c-n">03</span><span class="c-t">Family stay</span><span class="c-d">Room for four</span></button>
+            <button type="button" class="choice" data-value="Longer stay"><span class="c-n">04</span><span class="c-t">Longer stay</span><span class="c-d">A few nights in Belgrade</span></button>
+          </div>
+        </fieldset>
+
+        <fieldset class="step">
+          <legend class="step-q">Which room suits you?</legend>
+          <div class="choices" data-name="room">
+            <button type="button" class="choice" data-value="Deluxe King"><span class="c-n">01</span><span class="c-t">Deluxe King</span><span class="c-d">2 guests · king bed · work desk</span></button>
+            <button type="button" class="choice" data-value="Deluxe Queen"><span class="c-n">02</span><span class="c-t">Deluxe Queen</span><span class="c-d">2 guests · queen bed</span></button>
+            <button type="button" class="choice" data-value="City Suite"><span class="c-n">03</span><span class="c-t">City Suite</span><span class="c-d">3 guests · double bed + sofa bed</span></button>
+            <button type="button" class="choice" data-value="Family Suite"><span class="c-n">04</span><span class="c-t">Family Suite</span><span class="c-d">4 guests · two double beds</span></button>
+            <button type="button" class="choice" data-value="Attic Room"><span class="c-n">05</span><span class="c-t">Attic Room</span><span class="c-d">2 guests · skylight · twin or queen</span></button>
+            <button type="button" class="choice" data-value="Not sure, please advise"><span class="c-n">06</span><span class="c-t">Help me choose</span><span class="c-d">We will suggest the best fit</span></button>
+          </div>
+        </fieldset>
+
+        <fieldset class="step">
+          <legend class="step-q">Need an airport transfer?</legend>
+          <div class="choices" data-name="transfer">
+            <button type="button" class="choice" data-value="Pickup from the airport"><span class="c-n">01</span><span class="c-t">Pickup</span><span class="c-d">From arrivals to the hotel · €15</span></button>
+            <button type="button" class="choice" data-value="Drop-off for my flight"><span class="c-n">02</span><span class="c-t">Drop-off</span><span class="c-d">From the hotel to your flight · €15</span></button>
+            <button type="button" class="choice" data-value="Both ways"><span class="c-n">03</span><span class="c-t">Both ways</span><span class="c-d">Pickup and drop-off · €30</span></button>
+            <button type="button" class="choice" data-value="No transfer, arriving by car"><span class="c-n">04</span><span class="c-t">No, I'm driving</span><span class="c-d">Free parking at the door</span></button>
+          </div>
+        </fieldset>
+
+        <fieldset class="step">
+          <legend class="step-q">When are you staying?</legend>
+          <div class="fields">
+            <div class="field"><label for="checkin">Check-in</label><input id="checkin" name="checkin" type="date" required></div>
+            <div class="field"><label for="checkout">Check-out</label><input id="checkout" name="checkout" type="date" required></div>
+            <div class="field"><label>Guests</label>
+              <div class="counter" data-name="guests" data-min="1" data-max="6"><button type="button" data-step="-1" aria-label="Fewer guests">−</button><output>2</output><button type="button" data-step="1" aria-label="More guests">+</button></div>
+            </div>
+            <div class="field"><label for="flight">Flight number (optional)</label><input id="flight" name="flight" type="text" placeholder="e.g. JU 500" autocomplete="off"></div>
+          </div>
+        </fieldset>
+
+        <fieldset class="step">
+          <legend class="step-q">Where can we reach you?</legend>
+          <div class="fields">
+            <div class="field full"><label for="name">Full name</label><input id="name" name="name" type="text" autocomplete="name" required></div>
+            <div class="field"><label for="phone">Phone or WhatsApp</label><input id="phone" name="phone" type="tel" autocomplete="tel" required></div>
+            <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required></div>
+            <div class="field full"><label for="message">Anything else? (optional)</label><textarea id="message" name="message" rows="3" placeholder="Late arrival, early breakfast, a quiet room..."></textarea></div>
+          </div>
+        </fieldset>
+      </div>
+
+      <p class="err" role="alert"></p>
+      <div class="wiz-nav">
+        <button type="button" class="btn btn-outline btn-back" data-back hidden><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>Back</button>
+        <span class="spacer"></span>
+        <button type="button" class="btn btn-ink" data-next>Continue<svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+        <button type="submit" class="btn btn-brass" data-submit hidden>Send request<svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+      </div>
+    </form>
+    <div class="done" id="done" role="status">
+      <p class="mono c-brass">Request sent</p>
+      <p class="step-q">Thank you. We will be in touch shortly.</p>
+      <p class="lead c-grey">If your flight is soon, call or WhatsApp us on +381 69 865 6666 and we will sort it right away.</p>
+      <a class="btn btn-ink" href="index.html">Back to the hotel<svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+    </div>
+
+    <aside class="info">
+      <div class="info-block"><p class="mono c-grey">Call or WhatsApp</p><a href="tel:+381698656666">+381 69 865 6666</a><p class="note">Reception is open around the clock.</p></div>
+      <div class="info-block"><p class="mono c-grey">Email</p><a class="lc" href="mailto:kimmiy.hotel@gmail.com">kimmiy.hotel@gmail.com</a></div>
+      <div class="info-block"><p class="mono c-grey">Address</p><p class="v">Devet Jugovića 1, Surčin</p><p class="note">11271 Belgrade · five minutes from Nikola Tesla Airport</p></div>
+      <div class="info-block"><p class="mono c-grey">Good to know</p><p class="note">Check-in from 14:00, check-out until 12:00. Late arrivals are fine. A €30 cash deposit is taken on arrival and returned at check-out. No pets.</p></div>
+    </aside>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="f-top">
+    <div class="f-statement">
+      <p class="f-title">See you near the runway.</p>
+      <a class="btn btn-brass" href="#wizard">Book a stay<svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+    </div>
+    <div class="f-col"><p class="mono c-sage">Stay</p><span class="f-gap"></span><a href="index.html#rooms">Rooms &amp; suites</a><a href="index.html#stay">Ways to stay</a><a href="index.html#arrival">Services</a><a href="index.html#getting-here">Getting here</a></div>
+    <div class="f-col"><p class="mono c-sage">Hotel</p><span class="f-gap"></span><a href="contact.html">Book a stay</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy</a></div>
+    <div class="f-col"><p class="mono c-sage">Contact</p><span class="f-gap"></span><a href="mailto:kimmiy.hotel@gmail.com">kimmiy.hotel@gmail.com</a><a href="tel:+381698656666">+381 69 865 6666</a><a href="https://www.google.com/maps/search/?api=1&amp;query=Devet+Jugovi%C4%87a+1+Sur%C4%8Din" target="_blank" rel="noopener">Devet Jugovića 1, Surčin</a></div>
+    <div class="f-col"><p class="mono c-sage">Find us</p><span class="f-gap"></span><a href="https://www.booking.com/hotel/rs/kimmiy-surchin.html" target="_blank" rel="noopener">Booking.com</a><a href="https://wa.me/381698656666" target="_blank" rel="noopener">WhatsApp</a></div>
+  </div>
+  <div class="f-word" aria-hidden="true"><p class="mark-h1 c-brass">Kimmiy</p></div>
+  <div class="f-bottom">
+    <p class="mono c-sage">© 2026 Kimmiy Hotel</p>
+    <div class="f-legal"><a class="mono" href="privacy.html">Privacy</a><a class="mono" href="contact.html">Contact</a></div>
+  </div>
+</footer>
+
+<script src="main.js"></script>
+</body>
+</html>
