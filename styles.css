@@ -1110,3 +1110,9 @@ legend+*{clear:both}
 }
 @media (max-width:809px){.lift{--lf-top:68px;--lf-edge:16px;--lf-step:420px}}
 .getting{overflow:clip}
+
+/* room grid: an incomplete last row is centred (5 rooms = 3 + 2) */
+.nx-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:56px 32px}
+.nx-grid>.nx-card{width:calc((100% - 64px) / 3)}
+@media (max-width:1199px){.nx-grid>.nx-card{width:calc((100% - 32px) / 2)}}
+@media (max-width:809px){.nx-grid{gap:24px}.nx-grid>.nx-card{width:100%}}
