@@ -1063,3 +1063,50 @@ legend+*{clear:both}
 @keyframes lmPulse{0%{scale:1;opacity:.9}100%{scale:3.4;opacity:0}}
 @media (prefers-reduced-motion:reduce){.lm-pulse{animation:none;opacity:0}}
 @media (max-width:809px){.lm-small{font-size:13px}.lm-big{font-size:30px}}
+
+/* =========================================================
+   LIFT (Mezzanine "Lift": a pinned ride through numbered
+   levels; numeral rolls, photo travels like a lift car,
+   strip indicator follows). Kimmiy type + palette.
+   ========================================================= */
+.lift{--lf-top:84px;--lf-edge:32px;--lf-step:520px;--lf-slab:14px;--lf-p:0;position:relative;background:var(--cream);height:calc(100svh - var(--lf-top) + (var(--lf-n) - 1) * var(--lf-step))}
+.lf-pin{position:sticky;top:var(--lf-top);height:calc(100svh - var(--lf-top));container-type:size}
+.lf-stage{position:absolute;inset:0;padding:40px var(--lf-edge) var(--lf-edge);display:grid;grid-template-columns:minmax(0,clamp(400px,44cqw,640px)) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;grid-template-areas:"head car" "mid car" "strip car";column-gap:clamp(28px,4cqw,64px);--lf-fs:clamp(120px,min(16cqw,32cqh),280px)}
+.lf-head{grid-area:head;font-family:var(--f-cond);font-weight:400;font-size:clamp(42px,min(5.2cqw,9cqh),76px);line-height:.9;letter-spacing:-.005em;text-transform:uppercase;color:var(--ink)}
+.lf-head span{display:block;margin-top:.25em;font-family:var(--f-it);font-style:italic;font-weight:400;font-size:.5em;line-height:1.1;text-transform:none;letter-spacing:-.01em;color:var(--brass-d)}
+.lf-mid{grid-area:mid;align-self:end;display:flex;align-items:flex-end;gap:clamp(14px,2cqw,30px);min-width:0}
+.lf-numwin{flex:none;position:relative;overflow:hidden;font-size:var(--lf-fs);height:.8em;width:1.02em;line-height:.8;font-family:var(--f-cond);font-weight:300;letter-spacing:-.02em;color:var(--brass)}
+.lf-num{position:absolute;inset:0;display:block;transform:translate3d(0,calc((var(--k) - var(--lf-p)) * 100%),0);will-change:transform}
+.lf-g{display:block;transform:translateY(-.02em)}
+.lf-infos{flex:1;min-width:0;display:grid;padding-bottom:.15em}
+.lf-info{grid-area:1/1;align-self:end;display:flex;flex-direction:column;align-items:flex-start;gap:8px;opacity:0;pointer-events:none;transition:opacity .12s ease}
+.lf-info.on{opacity:1;pointer-events:auto;transition:opacity .34s ease .16s}
+.lf-name{font-family:var(--f-cond);font-weight:400;font-size:38px;line-height:.95;text-transform:uppercase;color:var(--ink)}
+.lf-it{font-family:var(--f-it);font-style:italic;font-size:20px;line-height:1.25;color:var(--brass-d)}
+.lf-line{font-size:15.5px;line-height:1.5;color:var(--ink-3);max-width:34ch}
+.lf-meta{font-family:var(--f-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--grey)}
+.lf-info .txt-link{margin-top:8px}
+.lf-strip{grid-area:strip;position:relative;height:60px;margin-top:clamp(18px,4.2cqh,44px)}
+.lf-base{position:absolute;left:0;right:0;top:0;height:1px;background:var(--stone)}
+.lf-ind{position:absolute;left:0;top:0;height:1px;width:calc(100% / var(--lf-n));background:var(--ink);transform:translate3d(calc(var(--lf-p) * 100%),0,0);will-change:transform}
+.lf-slot{position:absolute;top:0;left:calc(var(--k) * 100% / var(--lf-n));width:calc(100% / var(--lf-n));height:100%;padding:13px 6px 0 0;text-align:left;font-family:var(--f-mono);font-size:11px;line-height:1.35;letter-spacing:.08em;text-transform:uppercase;color:var(--grey);transition:color .3s ease;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lf-sn{display:block;margin-bottom:2px;color:inherit}
+.lf-slot.on,.lf-slot:hover{color:var(--ink)}
+.lf-car{grid-area:car;position:relative;min-width:0;min-height:0;overflow:hidden}
+.lf-photo{position:absolute;inset:0;visibility:hidden;transform:translate3d(0,calc((var(--k) - var(--lf-p)) * (100% + var(--lf-slab))),0);will-change:transform;background:var(--sand)}
+.lf-photo.near{visibility:visible}
+.lf-photo img{display:block;width:100%;height:100%;object-fit:cover}
+@container (max-width:899px){
+  .lf-stage{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto auto;grid-template-areas:"head" "car" "mid" "strip";padding-top:24px;--lf-fs:clamp(84px,min(25cqw,14cqh),170px)}
+  .lf-head{padding-bottom:clamp(14px,2.6cqh,28px);font-size:clamp(34px,min(9cqw,6cqh),64px)}
+  .lf-mid{align-self:auto;align-items:flex-start;height:calc(var(--lf-fs) * .8);margin-top:clamp(14px,2.6cqh,26px)}
+  .lf-infos{padding:calc(var(--lf-fs) * .06) 0 0}
+  .lf-info{align-self:start;gap:6px}
+  .lf-name{font-size:clamp(24px,6cqw,32px)}
+  .lf-it,.lf-meta,.lf-info .txt-link{display:none}
+  .lf-line{font-size:14px;max-width:none;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .lf-strip{height:52px;margin-top:clamp(12px,2.2cqh,22px)}
+  .lf-slot{font-size:10px;padding-top:11px}
+}
+@media (max-width:809px){.lift{--lf-top:68px;--lf-edge:16px;--lf-step:420px}}
+.getting{overflow:clip}

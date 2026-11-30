@@ -233,6 +233,45 @@ const ENDPOINT = '';
   }
 
   /* ---------------- Preselect a room in the wizard from ?room=slug ---------------- */
+  /* ---------------- Lift ride (Mezzanine Lift.js, vanilla port) ----------------
+     Scrolling through the pinned section rides from level to level. The shown value eases toward the
+     scroll goal (exp, 120ms) and snaps to the nearest level once scrolling has been idle for 170ms. */
+  function initLift() {
+    const sec = document.querySelector('.lift'); if (!sec) return;
+    const pin = sec.querySelector('.lf-pin'); const n = +sec.dataset.n || 1;
+    const infos = sec.querySelectorAll('.lf-info'), slots = sec.querySelectorAll('.lf-slot'), photos = sec.querySelectorAll('.lf-photo');
+    const st = { shown: 0, goal: 0, raf: 0, last: 0, moved: 0, on: -1 };
+    const topGap = () => parseFloat(getComputedStyle(sec).getPropertyValue('--lf-top')) || 84;
+    const measure = () => {
+      const box = sec.getBoundingClientRect(); const travel = box.height - pin.offsetHeight;
+      st.goal = travel > 4 ? Math.max(0, Math.min(1, (topGap() - box.top) / travel)) * (n - 1) : 0;
+    };
+    const paint = () => {
+      sec.style.setProperty('--lf-p', st.shown.toFixed(4));
+      const on = Math.round(st.shown);
+      photos.forEach((p, k) => p.classList.toggle('near', Math.abs(k - st.shown) < 1.02));
+      if (on !== st.on) { st.on = on; infos.forEach((el, k) => el.classList.toggle('on', k === on)); slots.forEach((el, k) => { el.classList.toggle('on', k === on); el.setAttribute('aria-current', k === on ? 'true' : 'false'); }); }
+    };
+    const tick = now => {
+      const dt = Math.min(64, now - (st.last || now)); st.last = now;
+      const idle = now - st.moved > 170; const goal = idle ? Math.round(st.goal) : st.goal;
+      st.shown = reduce ? goal : st.shown + (goal - st.shown) * (1 - Math.exp(-dt / 120));
+      if (Math.abs(goal - st.shown) < 6e-4) st.shown = goal;
+      paint();
+      st.raf = st.shown !== goal || !idle ? requestAnimationFrame(tick) : 0;
+      if (!st.raf) st.last = 0;
+    };
+    const onScroll = () => { measure(); st.moved = performance.now(); if (!st.raf) st.raf = requestAnimationFrame(tick); };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    slots.forEach((b, k) => b.addEventListener('click', () => {
+      const box = sec.getBoundingClientRect(); const travel = box.height - pin.offsetHeight;
+      const y = window.scrollY + box.top - topGap() + (n > 1 ? k / (n - 1) * travel : 0);
+      window.scrollTo({ top: Math.round(y) + 1, behavior: reduce ? 'auto' : 'smooth' });
+    }));
+    measure(); st.shown = Math.round(st.goal); paint();
+  }
+
   /* ---------------- Rooms filter tabs (Noire layout) ---------------- */
   function initRoomFilter() {
     const tabs = document.querySelectorAll('.nx-tab'); const grid = document.getElementById('roomGrid');
@@ -261,6 +300,6 @@ const ENDPOINT = '';
   }
 
   document.addEventListener('DOMContentLoaded', () => {
-    preselectRoom(); initRoomFilter(); initSlivers(); initMenu(); initAnchors(); initTabs(); initRing(); initFaq(); initWizard(); startMotion();
+    preselectRoom(); initRoomFilter(); initLift(); initSlivers(); initMenu(); initAnchors(); initTabs(); initRing(); initFaq(); initWizard(); startMotion();
   });
 })();
