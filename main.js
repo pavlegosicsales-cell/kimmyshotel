@@ -233,14 +233,34 @@ const ENDPOINT = '';
   }
 
   /* ---------------- Preselect a room in the wizard from ?room=slug ---------------- */
+  /* ---------------- Rooms filter tabs (Noire layout) ---------------- */
+  function initRoomFilter() {
+    const tabs = document.querySelectorAll('.nx-tab'); const grid = document.getElementById('roomGrid');
+    if (!tabs.length || !grid) return;
+    tabs.forEach(t => t.addEventListener('click', () => {
+      const f = t.dataset.filter;
+      tabs.forEach(b => { const on = b === t; b.classList.toggle('is-on', on); b.setAttribute('aria-selected', on ? 'true' : 'false'); });
+      grid.querySelectorAll('.nx-card').forEach(c => {
+        const show = f === 'all' || c.dataset.cat === f;
+        c.classList.toggle('is-hidden', !show);
+        if (show) { c.style.setProperty('--q', '1'); c.animate([{ opacity: 0, translate: '0 24px' }, { opacity: 1, translate: '0 0' }], { duration: reduce ? 0 : 600, easing: 'cubic-bezier(.22,1,.36,1)' }); }
+      });
+    }));
+  }
+
   function preselectRoom() {
-    const slug = new URLSearchParams(location.search).get('room'); if (!slug) return;
+    const qs = new URLSearchParams(location.search);
+    const set = (id, v) => { const el = document.getElementById(id); if (el && v) el.value = v; };
+    set('checkin', qs.get('in')); set('checkout', qs.get('out'));
+    const g = qs.get('guests'); const out = document.querySelector('.counter[data-name="guests"] output');
+    if (out && g) { out.value = g; out.textContent = g; }
+    const slug = qs.get('room'); if (!slug) return;
     const name = slug.split('-').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
     const btn = Array.prototype.slice.call(document.querySelectorAll('[data-name="room"] .choice')).find(c => c.dataset.value === name);
     if (btn) { btn.classList.add('sel'); btn.setAttribute('aria-pressed', 'true'); btn.dataset.pre = '1'; }
   }
 
   document.addEventListener('DOMContentLoaded', () => {
-    preselectRoom(); initSlivers(); initMenu(); initAnchors(); initTabs(); initRing(); initFaq(); initWizard(); startMotion();
+    preselectRoom(); initRoomFilter(); initSlivers(); initMenu(); initAnchors(); initTabs(); initRing(); initFaq(); initWizard(); startMotion();
   });
 })();
