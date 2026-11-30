@@ -28,7 +28,7 @@ const ENDPOINT = '';
     const rem = Math.max(0, (document.documentElement.scrollHeight || 0) - (y + vh));
     nodes.forEach(el => {
       const c = el.classList;
-      if (c.contains('ld-nav')) { el.setAttribute('data-ld-s', y > 60 ? '1' : '0'); return; }
+      if (c.contains('ld-nav')) { el.setAttribute('data-ld-s', y > 60 ? '1' : '0'); const max = document.documentElement.scrollHeight - vh; el.style.setProperty('--sp', max > 0 ? Math.min(1, y / max).toFixed(4) : '0'); return; }
       if (c.contains('ld-arch') || c.contains('ld-archimg') || c.contains('ld-dissolve')) {
         // hero pin: 0 at the top of the page, 1 after scrolling 85% of a screen
         el.style.setProperty('--x', ease(clamp(y / (vh * .85))).toFixed(4)); return;
@@ -54,7 +54,7 @@ const ENDPOINT = '';
   }
   function startMotion() {
     nodes = Array.prototype.slice.call(document.querySelectorAll(SEL));
-    if (reduce) { const n = document.querySelector('.ld-nav'); const f = () => n && n.setAttribute('data-ld-s', window.scrollY > 60 ? '1' : '0'); window.addEventListener('scroll', f, { passive: true }); f(); return; }
+    if (reduce) { const n = document.querySelector('.ld-nav'); const f = () => { if (!n) return; n.setAttribute('data-ld-s', window.scrollY > 60 ? '1' : '0'); const m = document.documentElement.scrollHeight - innerHeight; n.style.setProperty('--sp', m > 0 ? Math.min(1, scrollY / m).toFixed(4) : '0'); }; window.addEventListener('scroll', f, { passive: true }); f(); return; }
     let raf = 0;
     const on = () => { if (raf) return; raf = requestAnimationFrame(() => { raf = 0; tick(); }); };
     window.addEventListener('scroll', on, { passive: true });

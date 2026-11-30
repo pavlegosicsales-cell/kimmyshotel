@@ -1116,3 +1116,24 @@ legend+*{clear:both}
 .nx-grid>.nx-card{width:calc((100% - 64px) / 3)}
 @media (max-width:1199px){.nx-grid>.nx-card{width:calc((100% - 32px) / 2)}}
 @media (max-width:809px){.nx-grid{gap:24px}.nx-grid>.nx-card{width:100%}}
+
+/* ---------- scroll progress line under the nav (Noire "Scroll Progress") ---------- */
+.nav-progress{position:absolute;left:0;right:0;bottom:-1px;height:1px;background:var(--brass);opacity:.85;transform-origin:0 50%;transform:scaleX(var(--sp,0));pointer-events:none;z-index:2}
+
+/* ---------- location band (Noire contact "Map") ---------- */
+.map-band{position:relative;height:560px;background:var(--night);display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding:0 var(--side) 64px;overflow:hidden}
+.mb-media,.mb-media img{position:absolute;inset:0;width:100%;height:100%}
+.mb-media img{object-fit:cover;filter:contrast(.96) saturate(.86) sepia(.06)}
+.mb-overlay{position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,26,21,0) 30%,rgba(18,26,21,.6) 100%)}
+.mb-content{position:relative;width:100%;max-width:1040px;display:flex}
+.mb-card{display:flex;align-items:center;gap:56px;padding:24px 28px;background:#17211b}
+.mb-pin{width:24px;height:24px;flex:none;fill:none;stroke:var(--brass);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;margin-right:-24px}
+.mb-text{display:flex;flex-direction:column;gap:6px}
+.mb-place{font-family:var(--f-cond);font-weight:400;font-size:30px;line-height:.95;text-transform:uppercase;color:var(--cream)}
+.mb-coords{font-family:var(--f-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--sage)}
+.mb-link{white-space:nowrap}
+@media (max-width:809px){
+  .map-band{height:440px;padding:0 16px 32px}
+  .mb-card{flex-direction:column;align-items:flex-start;gap:12px;padding:20px 22px 22px;width:100%}
+  .mb-pin{margin:0}
+}
