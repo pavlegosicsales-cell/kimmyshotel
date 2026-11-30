@@ -101,7 +101,7 @@ const ENDPOINT = '';
         `<div class="sl-vt" aria-hidden="true">${d.title}</div>` +
         `<div class="sl-open"><div class="sl-top mono"><span>${d.kind}</span><span>${String(i + 1).padStart(2, '0')} / ${total}</span></div>` +
         `<div class="sl-bot"><div><div class="sl-title">${d.title}</div><div class="sl-det mono">${d.details}</div></div>` +
-        `<div class="sl-right"><span class="sl-rate mono">${d.rate}</span><a class="sl-link" href="contact.html">Ask for dates →</a></div></div></div>`;
+        `<div class="sl-right"><span class="sl-rate mono">${d.rate}</span><a class="sl-link" href="${d.slug ? d.slug + '.html' : 'rooms.html'}">View room →</a></div></div></div>`;
       s.setAttribute('aria-label', d.title);
     });
     let active = 0, hover = false;
@@ -158,6 +158,7 @@ const ENDPOINT = '';
     const back = form.querySelector('[data-back]'); const next = form.querySelector('[data-next]'); const submit = form.querySelector('[data-submit]');
     const err = form.querySelector('.err'); const done = document.getElementById('done'); const nav = form.querySelector('.wiz-nav');
     const data = {};
+    form.querySelectorAll('.choices').forEach(g => { const s = g.querySelector('.choice.sel'); if (s) data[g.dataset.name] = s.dataset.value; });
     let i = 0;
     function render(dir) {
       steps.forEach((s, k) => { s.classList.toggle('on', k === i); s.classList.toggle('back', k === i && dir < 0); });
@@ -219,7 +220,27 @@ const ENDPOINT = '';
     render(1);
   }
 
+  /* ---------------- FAQ accordion (template FAQ Item, one open at a time) ---------------- */
+  function initFaq() {
+    document.querySelectorAll('.faq-list').forEach(list => {
+      list.addEventListener('click', e => {
+        const row = e.target.closest('.faq-row'); if (!row) return;
+        const item = row.parentElement; const open = !item.classList.contains('open');
+        list.querySelectorAll('.faq-item.open').forEach(o => { if (o !== item) { o.classList.remove('open'); o.querySelector('.faq-row').setAttribute('aria-expanded', 'false'); } });
+        item.classList.toggle('open', open); row.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+    });
+  }
+
+  /* ---------------- Preselect a room in the wizard from ?room=slug ---------------- */
+  function preselectRoom() {
+    const slug = new URLSearchParams(location.search).get('room'); if (!slug) return;
+    const name = slug.split('-').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
+    const btn = Array.prototype.slice.call(document.querySelectorAll('[data-name="room"] .choice')).find(c => c.dataset.value === name);
+    if (btn) { btn.classList.add('sel'); btn.setAttribute('aria-pressed', 'true'); btn.dataset.pre = '1'; }
+  }
+
   document.addEventListener('DOMContentLoaded', () => {
-    initSlivers(); initMenu(); initAnchors(); initTabs(); initRing(); initWizard(); startMotion();
+    preselectRoom(); initSlivers(); initMenu(); initAnchors(); initTabs(); initRing(); initFaq(); initWizard(); startMotion();
   });
 })();

@@ -11,37 +11,22 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@1,400&family=Corinthia&family=Kumbh+Sans:wght@400;500&family=Saira+Extra+Condensed:wght@300;400;500&family=Sometype+Mono&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Hotel","name":"Kimmiy Hotel","url":"https://www.kimmiyhotel.com/","image":"https://www.kimmiyhotel.com/images/hero.jpg","telephone":"+381 69 865 6666","email":"kimmiy.hotel@gmail.com","address":{"@type":"PostalAddress","streetAddress":"Devet Jugovića 1","postalCode":"11271","addressLocality":"Surčin, Belgrade","addressCountry":"RS"},"geo":{"@type":"GeoCoordinates","latitude":44.8026349,"longitude":20.3205333},"checkinTime":"14:00","checkoutTime":"12:00","petsAllowed":false,"availableLanguage":["English","Serbian","Croatian","Chinese"],"amenityFeature":[{"@type":"LocationFeatureSpecification","name":"Free parking","value":true},{"@type":"LocationFeatureSpecification","name":"Free Wi-Fi","value":true},{"@type":"LocationFeatureSpecification","name":"24-hour reception","value":true},{"@type":"LocationFeatureSpecification","name":"Airport shuttle","value":true},{"@type":"LocationFeatureSpecification","name":"Breakfast","value":true}]}</script>
 </head>
 <body class="home">
 
 <!-- ============ NAVIGATION ============ -->
 <header class="nav ld-nav" id="nav">
   <div class="nav-row">
-    <nav class="nav-links nav-left" aria-label="Main">
-      <a href="#rooms">Rooms</a>
-      <a href="#stay">Ways to stay</a>
-      <a href="#arrival">Services</a>
-    </nav>
-    <a class="logo" href="index.html" aria-label="Kimmiy Hotel home">
-      <img class="logo-mark" src="images/mark-cream.png" alt="" width="22" height="22">
-      <span class="logo-word">Kimmiy</span>
-    </a>
+    <nav class="nav-links nav-left" aria-label="Main"><a href="rooms.html">Rooms</a><a href="services.html">Services</a><a href="about.html">About</a></nav>
+    <a class="logo" href="index.html" aria-label="Kimmiy Hotel home"><img class="logo-mark" src="images/mark-cream.png" alt="" width="22" height="22"><span class="logo-word">Kimmiy</span></a>
     <div class="nav-right">
-      <nav class="nav-links" aria-label="Secondary">
-        <a href="#getting-here">Getting here</a>
-        <a href="contact.html">Contact</a>
-      </nav>
+      <nav class="nav-links" aria-label="Secondary"><a href="location.html">Getting here</a><a href="contact.html">Contact</a></nav>
       <a class="btn btn-light btn-nav" href="contact.html"><span class="lbl-full">Book a stay</span><span class="lbl-short">Book</span><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
       <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="drawer"><span class="bar bar-a"></span><span class="bar bar-b"></span></button>
     </div>
   </div>
-  <div class="drawer" id="drawer">
-    <a class="drawer-row" href="#rooms"><span class="drawer-t">Rooms</span><span class="drawer-n">01</span></a>
-    <a class="drawer-row" href="#stay"><span class="drawer-t">Ways to stay</span><span class="drawer-n">02</span></a>
-    <a class="drawer-row" href="#arrival"><span class="drawer-t">Services</span><span class="drawer-n">03</span></a>
-    <a class="drawer-row" href="#getting-here"><span class="drawer-t">Getting here</span><span class="drawer-n">04</span></a>
-    <a class="drawer-row" href="contact.html"><span class="drawer-t">Contact</span><span class="drawer-n">05</span></a>
-  </div>
+  <div class="drawer" id="drawer"><a class="drawer-row" href="rooms.html"><span class="drawer-t">Rooms</span><span class="drawer-n">01</span></a><a class="drawer-row" href="services.html"><span class="drawer-t">Services</span><span class="drawer-n">02</span></a><a class="drawer-row" href="about.html"><span class="drawer-t">About</span><span class="drawer-n">03</span></a><a class="drawer-row" href="location.html"><span class="drawer-t">Getting here</span><span class="drawer-n">04</span></a><a class="drawer-row" href="contact.html"><span class="drawer-t">Contact</span><span class="drawer-n">05</span></a></div>
 </header>
 
 <main>
@@ -74,7 +59,7 @@
           <p class="tagline it-40 ld-rise-2">a hotel by the airport</p>
           <div class="line-btn ld-rise-3">
             <p class="lead">Five minutes from Nikola Tesla Airport.</p>
-            <a class="btn btn-paper" href="#rooms">See the rooms<svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+            <a class="btn btn-paper" href="rooms.html">See the rooms<svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
           </div>
         </div>
         <div class="wordmark ld-mark ld-dissolve"><h1 class="mark-h1">Kimmiy</h1></div>
@@ -100,15 +85,15 @@
       <p class="mono c-grey">Rooms &amp; suites &nbsp;·&nbsp; Deluxe and attic</p>
       <h2 class="h2">Rest between flights</h2>
     </div>
-    <a class="txt-link" href="contact.html">Ask for a room &nbsp;→</a>
+    <a class="txt-link" href="rooms.html">See every room &nbsp;→</a>
   </div>
   <!-- Rates are placeholders until the client confirms prices -->
   <div class="slivers" id="slivers" role="list" aria-label="Rooms">
-    <div class="sliver" role="listitem" data-img="images/room-1.jpg" data-title="Deluxe King" data-kind="Room" data-details="2 guests · king bed · work desk" data-rate="From €75"></div>
-    <div class="sliver" role="listitem" data-img="images/room-2.jpg" data-title="Deluxe Queen" data-kind="Room" data-details="2 guests · queen bed" data-rate="From €70"></div>
-    <div class="sliver" role="listitem" data-img="images/room-3.jpg" data-title="City Suite" data-kind="Suite" data-details="3 guests · double bed + sofa bed" data-rate="From €95"></div>
-    <div class="sliver" role="listitem" data-img="images/room-4.jpg" data-title="Family Suite" data-kind="Suite" data-details="4 guests · two double beds" data-rate="From €120"></div>
-    <div class="sliver" role="listitem" data-img="images/room-5.jpg" data-title="Attic Room" data-kind="Attic" data-details="2 guests · skylight · twin or queen" data-rate="From €60"></div>
+    <div class="sliver" role="listitem" data-slug="deluxe-king" data-img="images/room-1.jpg" data-title="Deluxe King" data-kind="Room" data-details="2 guests · king bed · work desk" data-rate="From €75"></div>
+    <div class="sliver" role="listitem" data-slug="deluxe-queen" data-img="images/room-2.jpg" data-title="Deluxe Queen" data-kind="Room" data-details="2 guests · queen bed" data-rate="From €70"></div>
+    <div class="sliver" role="listitem" data-slug="city-suite" data-img="images/room-3.jpg" data-title="City Suite" data-kind="Suite" data-details="3 guests · double bed + sofa bed" data-rate="From €95"></div>
+    <div class="sliver" role="listitem" data-slug="family-suite" data-img="images/room-4.jpg" data-title="Family Suite" data-kind="Suite" data-details="4 guests · two double beds" data-rate="From €120"></div>
+    <div class="sliver" role="listitem" data-slug="attic-room" data-img="images/room-5.jpg" data-title="Attic Room" data-kind="Attic" data-details="2 guests · skylight · twin or queen" data-rate="From €60"></div>
   </div>
 </section>
 
@@ -120,27 +105,27 @@
       <h2 class="h2">Everything under one roof</h2>
       <p class="it-22 c-brass-d">five minutes from your gate</p>
     </div>
-    <a class="cl-item ci-1 ld-drift" href="#arrival">
+    <a class="cl-item ci-1 ld-drift" href="services.html">
       <div class="cl-pic"><span class="cl-block b-green"></span><img class="cl-photo" src="images/cloud-1.jpg" alt="Breakfast buffet with croissants, muffins and warm dishes" loading="lazy"></div>
       <div class="cl-label"><h3 class="h3">Breakfast</h3><p class="mono c-grey">01</p></div>
     </a>
-    <a class="cl-item ci-2 ld-drift-2" href="#arrival">
+    <a class="cl-item ci-2 ld-drift-2" href="services.html">
       <div class="cl-pic"><span class="cl-block b-teal"></span><img class="cl-photo" src="images/cloud-2.jpg" alt="Latte and espresso served in the hotel café" loading="lazy"></div>
       <div class="cl-label"><h3 class="h3">The café</h3><p class="mono c-grey">02</p></div>
     </a>
-    <a class="cl-item ci-3 ld-drift-3" href="#arrival">
+    <a class="cl-item ci-3 ld-drift-3" href="about.html">
       <div class="cl-pic"><span class="cl-block b-brass"></span><img class="cl-photo" src="images/cloud-3.jpg" alt="Hotel lobby with white sofas and plants" loading="lazy"></div>
       <div class="cl-label"><h3 class="h3">The lobby</h3><p class="mono c-grey">03</p></div>
     </a>
-    <a class="cl-item ci-4 ld-drift-2" href="#stay">
+    <a class="cl-item ci-4 ld-drift-2" href="rooms.html">
       <div class="cl-pic"><span class="cl-block b-green"></span><img class="cl-photo" src="images/cloud-4.jpg" alt="Room balcony with wrought iron railing overlooking the fields" loading="lazy"></div>
       <div class="cl-label"><h3 class="h3">Balconies</h3><p class="mono c-grey">04</p></div>
     </a>
-    <a class="cl-item ci-5 ld-drift" href="#getting-here">
+    <a class="cl-item ci-5 ld-drift" href="location.html">
       <div class="cl-pic"><span class="cl-block b-teal"></span><img class="cl-photo" src="images/cloud-5.jpg" alt="Pink sunset over the fields toward the airport" loading="lazy"></div>
       <div class="cl-label"><h3 class="h3">Sunsets</h3><p class="mono c-grey">05</p></div>
     </a>
-    <a class="cl-item ci-6 ld-drift-3" href="#arrival">
+    <a class="cl-item ci-6 ld-drift-3" href="services.html">
       <div class="cl-pic"><span class="cl-block b-brass"></span><img class="cl-photo" src="images/cloud-6.jpg" alt="Bright breakfast room with dark wood chairs" loading="lazy"></div>
       <div class="cl-label"><h3 class="h3">Dining room</h3><p class="mono c-grey">06</p></div>
     </a>
@@ -154,7 +139,7 @@
   <div class="words ld-reveal">
     <p class="mono c-brass">✦ &nbsp; The house &nbsp; ✦</p>
     <h2 class="h2 c-cream">Quiet rooms on the edge of the runway</h2>
-    <a class="btn btn-brass" href="contact.html">Book a stay<svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+    <a class="btn btn-brass" href="about.html">Our story<svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
   </div>
 </section>
 
@@ -268,7 +253,7 @@
         <svg viewBox="0 0 100 100" aria-hidden="true"><circle class="ring-track" cx="50" cy="50" r="47"/><circle class="ring-arc" cx="50" cy="50" r="47"/></svg>
         <div class="ring-in"><div class="ring-num"><span class="ring-v">5</span><span class="ring-u">min</span></div><span class="ring-c">From the airport</span></div>
       </div>
-      <a class="txt-link c-cream" href="https://www.google.com/maps/search/?api=1&amp;query=Devet+Jugovi%C4%87a+1+Sur%C4%8Din" target="_blank" rel="noopener">Get directions &nbsp;→</a>
+      <a class="txt-link c-cream" href="location.html">How to get here &nbsp;→</a>
     </div>
   </div>
 </section>
@@ -309,24 +294,16 @@
 <footer class="footer">
   <div class="art-band"><img src="images/art.jpg" alt="" aria-hidden="true" loading="lazy"><span class="art-arch"></span></div>
   <div class="f-top">
-    <div class="f-statement">
-      <p class="f-title">See you near the runway.</p>
-      <a class="btn btn-brass" href="contact.html">Book a stay<svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
-    </div>
-    <div class="f-col"><p class="mono c-sage">Stay</p><span class="f-gap"></span><a href="index.html#rooms">Rooms &amp; suites</a><a href="index.html#stay">Ways to stay</a><a href="index.html#arrival">Services</a><a href="index.html#getting-here">Getting here</a></div>
-    <div class="f-col"><p class="mono c-sage">Hotel</p><span class="f-gap"></span><a href="contact.html">Book a stay</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy</a></div>
+    <div class="f-statement"><p class="f-title">See you near the runway.</p><a class="btn btn-brass" href="contact.html">Book a stay<svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></div>
+    <div class="f-col"><p class="mono c-sage">Stay</p><span class="f-gap"></span><a href="rooms.html">Rooms &amp; suites</a><a href="services.html">Services</a><a href="location.html">Getting here</a><a href="contact.html">Book a stay</a></div>
+    <div class="f-col"><p class="mono c-sage">Hotel</p><span class="f-gap"></span><a href="about.html">About</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy</a></div>
     <div class="f-col"><p class="mono c-sage">Contact</p><span class="f-gap"></span><a href="mailto:kimmiy.hotel@gmail.com">kimmiy.hotel@gmail.com</a><a href="tel:+381698656666">+381 69 865 6666</a><a href="https://www.google.com/maps/search/?api=1&amp;query=Devet+Jugovi%C4%87a+1+Sur%C4%8Din" target="_blank" rel="noopener">Devet Jugovića 1, Surčin</a></div>
-    <div class="f-col"><p class="mono c-sage">Find us</p><span class="f-gap"></span><a href="https://www.booking.com/hotel/rs/kimmiy-surchin.html" target="_blank" rel="noopener">Booking.com</a><a href="https://wa.me/381698656666" target="_blank" rel="noopener">WhatsApp</a></div>
+    <div class="f-col"><p class="mono c-sage">Find us</p><span class="f-gap"></span><a href="https://www.booking.com/hotel/rs/kimmiy-surchin.html" target="_blank" rel="noopener">Booking.com</a><a href="https://wa.me/381698656666" target="_blank" rel="noopener">WhatsApp</a><a href="https://www.google.com/maps/search/?api=1&amp;query=Devet+Jugovi%C4%87a+1+Sur%C4%8Din" target="_blank" rel="noopener">Google Maps</a></div>
   </div>
   <div class="f-word" aria-hidden="true"><p class="mark-h1 c-brass">Kimmiy</p></div>
-  <div class="f-bottom">
-    <p class="mono c-sage">© 2026 Kimmiy Hotel</p>
-    <div class="f-legal"><a class="mono" href="privacy.html">Privacy</a><a class="mono" href="contact.html">Contact</a></div>
-  </div>
+  <div class="f-bottom"><p class="mono c-sage">© 2026 Kimmiy Hotel</p><div class="f-legal"><a class="mono" href="privacy.html">Privacy</a><a class="mono" href="contact.html">Contact</a></div></div>
 </footer>
-
 <a class="edge-tab ld-tab ld-tabin" href="contact.html"><span class="mono">Check availability</span></a>
-
 <script src="main.js"></script>
 </body>
 </html>
