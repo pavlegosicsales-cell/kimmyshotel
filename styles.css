@@ -1137,3 +1137,63 @@ legend+*{clear:both}
   .mb-card{flex-direction:column;align-items:flex-start;gap:12px;padding:20px 22px 22px;width:100%}
   .mb-pin{margin:0}
 }
+
+/* =========================================================
+   CHAPTERS (Noire about "Timeline"): sticky stage, a rail of
+   tabs whose brass track fills with scroll, rolling numeral,
+   cross-fading copy and photo. Phone: vertical milestones
+   with a drawn line. Kimmiy type + palette.
+   ========================================================= */
+.chapters{background:var(--night);padding:160px var(--nx-side) 40px}
+.ch-head{display:flex;justify-content:space-between;align-items:flex-end;gap:40px}
+.ch-title-wrap{display:flex;flex-direction:column;gap:24px}
+.ch-detail{max-width:342px}
+.ch-desk{position:relative}
+.ch-sticky{position:sticky;top:0;height:100vh;display:flex;align-items:center;padding:84px 0 32px}
+.ch-stage{width:100%;height:min(600px,calc(100vh - 150px));display:flex;align-items:center;gap:96px}
+.ch-story{width:460px;flex:none;display:flex;flex-direction:column;gap:48px}
+.ch-rail{display:flex;gap:12px}
+.ch-go{flex:1;display:flex;flex-direction:column;gap:12px;padding:0 0 8px;text-align:left}
+.ch-lab{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--sage);transition:color .3s var(--nx-ease)}
+.ch-go.on .ch-lab,.ch-go:hover .ch-lab{color:var(--cream)}
+.ch-track{position:relative;height:1px;background:rgba(238,232,220,.12);overflow:hidden}
+.ch-fill{position:absolute;inset:0;background:var(--brass);transform-origin:0 50%;transform:scaleX(var(--f,0))}
+.ch-mask{position:relative;height:.92em;overflow:hidden;font-size:104px}
+.ch-big{font-family:var(--f-cond);font-weight:300;font-size:inherit;line-height:.9;letter-spacing:-.01em;text-transform:uppercase;color:var(--cream);white-space:nowrap}
+.ch-mask .ch-big{position:absolute;left:0;top:0;opacity:0;transform:translateY(100%);transition:transform .7s var(--nx-ease),opacity .5s var(--nx-ease)}
+.ch-mask .ch-big.on{opacity:1;transform:none}
+.ch-mask .ch-big.past{transform:translateY(-100%)}
+.ch-copies{position:relative;min-height:230px}
+.ch-copy{position:absolute;left:0;top:0;right:0;display:flex;flex-direction:column;align-items:flex-start;gap:16px;opacity:0;transform:translateY(16px);pointer-events:none;transition:opacity .45s var(--nx-ease),transform .6s var(--nx-ease)}
+.ch-copy.on{opacity:1;transform:none;pointer-events:auto;transition-delay:.12s}
+.ch-title{font-family:var(--f-cond);font-weight:400;font-size:38px;line-height:.95;text-transform:uppercase;color:var(--cream)}
+.ch-text{font-size:17px;line-height:1.62;color:var(--sage)}
+.ch-meta{font-family:var(--f-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--brass)}
+.ch-copy .txt-link{margin-top:6px}
+.ch-photo{position:relative;flex:1;height:100%;background:#17211b;overflow:hidden}
+.ch-img{position:absolute;inset:0;opacity:0;transition:opacity .8s var(--nx-ease)}
+.ch-img.on{opacity:1}
+.ch-img img,.ch-ms-img img{width:100%;height:100%;object-fit:cover;filter:contrast(.96) saturate(.86) sepia(.06)}
+.ch-runway{height:calc((var(--ch-n) - 1) * 630px + 360px)}
+.ch-mob{display:none}
+@media (max-width:1199px){
+  .ch-story{width:380px}
+  .ch-stage{gap:48px}
+  .ch-mask{font-size:84px}
+}
+@media (max-width:809px){
+  .chapters{padding:80px 20px}
+  .ch-head{flex-direction:column;align-items:flex-start;gap:20px}
+  .ch-desk{display:none}
+  .ch-mob{position:relative;display:flex;flex-direction:column;gap:56px;margin-top:52px}
+  .ch-line{position:absolute;left:0;top:28px;bottom:0;width:1px;background:rgba(238,232,220,.12)}
+  .ch-line-fill{position:absolute;inset:0;background:var(--brass);transform-origin:50% 0;transform:scaleY(var(--lf,0))}
+  .ch-ms{position:relative;display:flex;flex-direction:column;gap:24px;padding-left:28px}
+  .ch-marker{position:absolute;left:-3px;top:25px;width:6px;height:6px;border-radius:999px;background:var(--brass);opacity:.32;transition:opacity .4s var(--nx-ease),scale .4s var(--nx-ease)}
+  .ch-ms.on .ch-marker{opacity:1;scale:1.4}
+  .ch-ms-text{display:flex;flex-direction:column;align-items:flex-start;gap:16px}
+  .ch-ms .ch-big{font-size:56px}
+  .ch-title{font-size:28px}
+  .ch-text{font-size:16px}
+  .ch-ms-img{aspect-ratio:322/310;overflow:hidden}
+}

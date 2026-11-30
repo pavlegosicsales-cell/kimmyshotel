@@ -272,6 +272,42 @@ const ENDPOINT = '';
     measure(); st.shown = Math.round(st.goal); paint();
   }
 
+  /* ---------------- Chapters (Noire about timeline) ---------------- */
+  function initChapters() {
+    const sec = document.querySelector('.chapters'); if (!sec) return;
+    const n = +sec.dataset.n || 1; const desk = sec.querySelector('.ch-desk'); const sticky = sec.querySelector('.ch-sticky');
+    const gos = sec.querySelectorAll('.ch-go'), bigs = sec.querySelectorAll('.ch-mask .ch-big'), copies = sec.querySelectorAll('.ch-copy'), imgs = sec.querySelectorAll('.ch-img');
+    const mob = sec.querySelector('.ch-mob'), lineFill = sec.querySelector('.ch-line-fill'), ms = sec.querySelectorAll('.ch-ms');
+    let cur = -1, raf = 0;
+    const update = () => {
+      raf = 0; const vh = window.innerHeight;
+      if (desk.offsetParent !== null) {
+        const r = desk.getBoundingClientRect(); const total = Math.max(1, desk.offsetHeight - sticky.offsetHeight);
+        const prog = Math.max(0, Math.min(1, -r.top / total)) * n;
+        const k = Math.min(n - 1, Math.floor(prog)); const frac = prog >= n ? 1 : prog - k;
+        gos.forEach((g, i) => g.style.setProperty('--f', i < k ? 1 : i === k ? frac.toFixed(4) : 0));
+        if (k !== cur) {
+          cur = k;
+          gos.forEach((g, i) => { g.classList.toggle('on', i === k); g.setAttribute('aria-current', i === k ? 'true' : 'false'); });
+          bigs.forEach((b, i) => { b.classList.toggle('on', i === k); b.classList.toggle('past', i < k); });
+          copies.forEach((c, i) => c.classList.toggle('on', i === k));
+          imgs.forEach((im, i) => im.classList.toggle('on', i === k));
+        }
+      } else if (mob) {
+        const r = mob.getBoundingClientRect(); const mark = vh * 0.6;
+        lineFill.style.setProperty('--lf', Math.max(0, Math.min(1, (mark - r.top) / r.height)).toFixed(4));
+        ms.forEach(m => m.classList.toggle('on', m.getBoundingClientRect().top + 28 < mark));
+      }
+    };
+    const on = () => { if (!raf) raf = requestAnimationFrame(update); };
+    window.addEventListener('scroll', on, { passive: true }); window.addEventListener('resize', on);
+    gos.forEach((g, i) => g.addEventListener('click', () => {
+      const r = desk.getBoundingClientRect(); const total = desk.offsetHeight - sticky.offsetHeight;
+      window.scrollTo({ top: Math.round(window.scrollY + r.top + (i + 0.02) / n * total), behavior: reduce ? 'auto' : 'smooth' });
+    }));
+    update();
+  }
+
   /* ---------------- Rooms filter tabs (Noire layout) ---------------- */
   function initRoomFilter() {
     const tabs = document.querySelectorAll('.nx-tab'); const grid = document.getElementById('roomGrid');
@@ -300,6 +336,6 @@ const ENDPOINT = '';
   }
 
   document.addEventListener('DOMContentLoaded', () => {
-    preselectRoom(); initRoomFilter(); initLift(); initSlivers(); initMenu(); initAnchors(); initTabs(); initRing(); initFaq(); initWizard(); startMotion();
+    preselectRoom(); initRoomFilter(); initLift(); initChapters(); initSlivers(); initMenu(); initAnchors(); initTabs(); initRing(); initFaq(); initWizard(); startMotion();
   });
 })();
