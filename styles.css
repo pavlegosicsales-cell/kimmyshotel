@@ -1007,7 +1007,7 @@ legend+*{clear:both}
   .nx-q{font-size:18px}
   .nx-faq .faq-a p{padding-right:24px;font-size:16px}
   .nx-cta{padding:80px 16px}
-  .nx-cta-btns{flex-direction:column;width:100%}
+  .nx-cta-btns{flex-direction:column;width:100%;align-items:center}
   .nx-cta-btns .nx-btn{width:100%}
   .nx-details{padding:64px 16px 72px}
   .nx-main{gap:48px}
