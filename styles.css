@@ -1099,7 +1099,7 @@ legend+*{clear:both}
 @container (max-width:899px){
   .lf-stage{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto auto;grid-template-areas:"head" "car" "mid" "strip";padding-top:24px;--lf-fs:clamp(84px,min(25cqw,14cqh),170px)}
   .lf-head{padding-bottom:clamp(14px,2.6cqh,28px);font-size:clamp(34px,min(9cqw,6cqh),64px)}
-  .lf-mid{align-self:auto;align-items:flex-start;height:calc(var(--lf-fs) * .8);margin-top:clamp(14px,2.6cqh,26px)}
+  .lf-mid{align-self:auto;align-items:flex-start;min-height:calc(var(--lf-fs) * .8);margin-top:clamp(14px,2.6cqh,26px)}
   .lf-infos{padding:calc(var(--lf-fs) * .06) 0 0}
   .lf-info{align-self:start;gap:6px}
   .lf-name{font-size:clamp(24px,6cqw,32px)}
